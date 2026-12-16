@@ -1,0 +1,150 @@
+name: Prepare portfolio reels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reels.yml']
+permissions:
+  contents: write
+jobs:
+  encode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install media tools
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Prepare the selected Google Drive files
+        shell: python
+        run: |
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          import tempfile, subprocess, time
+
+          sources = [
+              (48, '1VZU0b9aDHAK8z-35nLRlmr1eg66SZGFA', 6513269, False),
+              (21, '1k7GPZFc3Ap2ldij_u3d01FGbg1Ogjunu', 12625904, False),
+              (30, '1jd_PtZeD_hlVtYVdW_RHBKuh0SJ6Yp-6', 246134304, False),
+              (63, '1OYLS07VevkteESAUNEUMrsXKJ5QauwTU', 84339180, False),
+              (10, '1MExaEkdKs1XujB_SICLxPUu87-XLPbug', 26384588, False),
+              (0, '1edgx9Vorlsnj5JlkMuJb0of6ySp3GYuU', 33300448, False),
+              (36, '1AfaPGlw_CZa5N0F45dyako_xcqHblYxH', 361943838, True),
+              (68, '1j8cIuWjMoN6oe0VtVOiD8A9CzbuaNEIO', 106119494, False),
+              (4, '18HhPKduvv5cYgSyNGc7sYaRDeNQQce2J', 54601628, False),
+              (11, '10x-Xp5aN5ffyqST9H7ZJYJZoTNvgQ19Y', 48389973, False),
+              (38, '1a0TUyeIFf4RVecB1Z-rYJf_AoYWNP3mK', 72279363, False),
+              (19, '1JUwCBOODyJTqrnvbpOXt3xpcWiJXr_e3', 21384076, False),
+              (110, '15qRdohKee-ywTEKQ-dZJBZ199eobfdUt', 48319840, True),
+              (15, '1tQguYVaIvhLWwC7Kbf5zdI1XSz18LwX1', 37130344, False),
+              (8, '116GCPYgpWCix81SSrc8uK_xHZwUoL_1K', 31039305, False),
+              (111, '1XEihVnplWCdAymwwZn4DzMrRVg4MTSNy', 37427815, False),
+              (42, '18XUfTgO5xU_UJTY2DQpCw70A-v7asxT7', 6764793, False),
+              (2, '1CjCNNufxYxB1BO8pcJekvXRn4GZ74ymA', 19693715, False),
+              (1, '1npbKNr_X0wUJ8YVNY0LEkzWIZ4ef4698', 28404367, False),
+              (3, '1aW85uv3EtAdfVnUvNHIB96QYW47J4t6L', 27734983, True),
+              (5, '1uCD5bVjepjd8Lt-cUNz0pPA5OTaipcZg', 57451452, False),
+              (6, '1e3neZCrd0ONfKl2qMTton4Z-i3AmPb_2', 227594917, False),
+              (7, '1Qb4BTDYQOt8XznvC98TEdbpXvspLJk58', 75105827, False),
+              (9, '1FUFszBR-KfIki1eeI6T4tIJiXQP3VUEr', 33492494, False),
+              (12, '1WqGRyqObRYVTiZjWah670cLJqb80lj5g', 286572915, False),
+              (13, '10yXNGIBsxdJmk0rgoc2AOnIsrqOKd_Gv', 681837819, False),
+              (14, '1m9wKwwmAVw3udQUQ9wZ76q8T-VeG_shd', 59549998, False),
+              (16, '1btGhCYjXZGUDQXv_q16TMTjkgINtSmq-', 79113406, False),
+              (17, '1zhRP7PyZ7P5QAEU_MbfsDVU5FrvPjvIP', 50430563, False),
+              (18, '1uujuwty19P8y5pAdLeLse4AB_BXxSHBV', 313208903, False),
+              (20, '1nRuMG-KTezX8t4sL_OsbzvBUPznz9RBz', 489666245, False),
+              (22, '1bimKaUYhZNZ1QEh8AjJUULcm45LUgFqm', 57619547, False),
+              (23, '1p5edhczHRcjRh0Iz2AVzYsLZfmPmQ2T6', 41552329, False),
+              (24, '11q2IQwK6blaxbhlRPx1I9tTI6J_QPJI2', 12612505, False),
+              (25, '1SGFygJb1Z189FYCq-Mn5luPJu1lQbfcD', 40754591, False),
+              (26, '1Nido_SFu691054xiIcwF_FoqyP0xxri_', 28267616, False),
+              (27, '12zDMY3lQyHmByVcbJ1d7kf4YOylzSqbN', 62825423, False),
+              (28, '1PcY18soEJ2mgfiOyZJTGcW05sfFTHih0', 316186109, False),
+              (29, '1-oBYSiQzdPzMgR0BUJc8g0aNTGQ-J-fZ', 195546743, True),
+              (31, '15XKMVtjQH3LpAQavhlA4j5fQlpRKOdt9', 253111333, False),
+              (32, '1pz7SXjonAh7Z4QKXz7ppO-GPooNzss1l', 330099071, False),
+              (33, '1gZAo8BDd-GoLeo-rHfiMXCjlxUaTQuQB', 157035692, False),
+              (34, '1ttxEKcPUKXSc5yL0nXU03D-pazJLRWIv', 202041204, False),
+              (35, '1By_7N45UHe2_2hvKybvT5FwAB2BE6omn', 276271050, False),
+              (39, '1uhaea1gIo4gVwb_VdHbhnieVuZqLNQpb', 265747755, True),
+              (40, '1zo4veZAbesdT14e_EUuEw3hegELyS3We', 102640358, False),
+              (41, '1egyFEHjykFllqmMnvMqwo3tCn5_pycpC', 54897146, False),
+              (43, '1k0XXiQ5lbWe1NItoL0Y-fnlsYk0tHxvx', 130279667, False),
+              (44, '1V7wNAnzZY8p-nQUnrLJ99twt_7hWdNPd', 61533013, False),
+              (45, '1BqkpwBgYiRuC8wvV4qx476977FIDONeX', 48270203, True),
+              (46, '1iiw234IwCW4z90ANU7bzFPhuGBtsXoYj', 38681239, False),
+              (47, '1KItlULVA0tMesurTislEgKKNTwdYfd9c', 94015423, False),
+              (49, '1g8Py-JZaBLD6CmZyVxEXlb_eQEqgQkE5', 688013732, False),
+              (50, '1wjcVwJnGgFpkFzf9sQLPa_kdTjF0yjbP', 481769485, False),
+              (51, '1tgSWhBIwp5BsI44xeRdtsGwGyh2gMV14', 312313618, False),
+              (53, '1rcZbWs3k3NmU_tIg28LGQpuAHJZaQMS4', 52374535, False),
+              (54, '1j6wILXr-mZMBoxbZkX1P51sypisn4BVF', 29839325, False),
+              (55, '1usBLOkKzRThOASlpg2Cyp-gIbk1hVZwb', 34719138, False),
+              (56, '1elKKzGfkuUZdajhV9LpWL2CSVxfh4tuL', 30614603, False),
+              (57, '1cUCsSOZmKxQtYnJmU4DgMptPVDxRZpnx', 271464749, True),
+              (59, '1J9qrn94FA1vCDYFchdQtVG7EvMxlxZ-A', 55643147, True),
+              (61, '1vCNcj01dm7n5xG8ZEj--9iVfSgYscS6z', 13162400, False),
+              (64, '1dpbqu-tf9U7-6QmwpkJXZv0f8LAd6Dpk', 57711962, False),
+              (65, '1i3_rYRs1NAnsiXZlBU-XtgJlL0rPOm8l', 63372547, False),
+              (66, '1V8Fosyt2PjEfxKecfDcWa8WusB7mk1U6', 15394191, False),
+              (67, '1fo6qeGfgKM2c2Yh4OyYd8qO63zI9YDVx', 2796923, False),
+              (71, '10tkqOMowbDDd9wDGRX1fTO2xgYPSzzhk', 48790072, False),
+              (72, '1pGGNs1HecuaVZ71Z2qHc9GDghJHT1Bl_', 404651315, False),
+              (73, '1GUT8xubbcBTwuep5pLese4zz7ZnK0uX7', 530469175, False),
+              (77, '1H-kuOFuljXdB-1V8XDf4T6zN8qK7IpFM', 31407966, False),
+              (79, '13_dW1_LoPq76Cm0jRLbNBasPA0VwRkfS', 55233685, True),
+              (82, '1uO1CYd2K_dPLKoXwICFHsumygScSwO1s', 83688609, False),
+              (83, '1FD5qhEd55vEIof3tADy6OMjBv4KN2h2b', 328124448, True),
+              (84, '1y8Ouy_PUS6AMIG0FLAyyeOKXb8Mofjbk', 19324274, False),
+              (85, '1AkhCBEOtjvJYS_PtwjHnLVgy8_R27Hf0', 502589955, False),
+              (86, '1Zm4RZvjG7xc3dkFr2ycJGizvdQNXDqvB', 64908768, False),
+              (87, '1dJUNzuNTyfRNoMkJGSR_fN8L3NaJ2muG', 42360677, True),
+              (89, '1RKVIQGy-Tw3U-pJzUkyPKqwOGCyZNp3q', 529543389, False),
+              (91, '1hpxCVg3pL2HcUHg8spXzTftLcOQGFgWM', 38097072, False),
+              (92, '1BPc2pZl9vReT-2B6aKKXFnoQ9j2XDxFB', 32998515, False),
+              (93, '1hXzbok3htFk1Uxd6EjI408rTRdEWV-Jc', 106884052, False),
+              (95, '1vPqPJprw3GjQNLpCaDPFCAJ975xmuldp', 22476404, False),
+              (98, '1rbnEYv-9UgVwMCZlI-Ke3k1h3msaMB-Y', 6799017, False),
+              (107, '1eX2rdXHvQ1I8nCWgNcDTxyYKNlMnqre8', 57650360, False),
+              (108, '1YnnWzqGA7cfq5TJvNM3JyeSsUqlzdjhE', 46690217, False),
+              (112, '1ddbKoX56abG0Pk8KvCIcASxGp2qusZU1', 218145023, False),
+          ]
+
+          def build(row):
+              i, drive_id, length, wide = row
+              mp4 = Path(f'media/{i}.mp4')
+              webm = Path(f'media/{i}.webm')
+              if mp4.exists() and webm.exists():
+                  return
+              with tempfile.TemporaryDirectory() as folder:
+                  source = Path(folder) / 'video.mp4'
+                  if not mp4.exists():
+                      url = f'https://drive.usercontent.google.com/download?id={drive_id}&export=download&confirm=t'
+                      for attempt in range(3):
+                          result = subprocess.run(['curl','-fsSL','--max-time','360',url,'-o',str(source)])
+                          if result.returncode == 0 and source.stat().st_size == length:
+                              break
+                          time.sleep(3)
+                      else:
+                          raise RuntimeError(f'Could not download reel {i}')
+                      size = '960:540' if wide else '540:960'
+                      flags = f'-vf fps=25,scale={size}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=fast_bilinear,setsar=1 -pix_fmt yuv420p -c:v libx264 -threads 3 -preset veryfast -crf 25 -maxrate 1700k -bufsize 3400k -c:a aac -b:a 96k'
+                      if i == 48:
+                          flags = '-c copy'
+                      subprocess.run(['ffmpeg','-v','error','-threads','3','-i',str(source),*flags.split(),'-movflags','+faststart',str(mp4)],check=True)
+                  if not webm.exists():
+                      size, rate = ('768:-2','660k') if wide else ('-2:576','510k')
+                      subprocess.run(['ffmpeg','-v','error','-i',str(mp4),'-vf','scale='+size,'-c:v','libvpx','-threads','3','-deadline','realtime','-cpu-used','8','-b:v',rate,'-c:a','libopus','-b:a','64k',str(webm)],check=True)
+                  print(f'Ready: {i}',flush=True)
+
+          build(sources[0])
+          with ThreadPoolExecutor(3) as pool:
+              list(pool.map(build,sources[1:]))
+      - name: Commit optimized videos
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add media/*.mp4 media/*.webm
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Add optimized portfolio videos'
+          git push origin HEAD:main
