@@ -5,52 +5,70 @@
 <title>Jaspreet Singh — Graphic Design, Video Editing & Motion Graphics</title>
 <meta name="description" content="Selected edits, motion graphics and design by Jaspreet Singh, New Delhi.">
 <meta property="og:title" content="Jaspreet Singh — Selected Edits"><link rel="canonical" href="https://senghartistic.github.io/jaspreet-singh-portfolio/"><meta property="og:type" content="website"><meta property="og:url" content="https://senghartistic.github.io/jaspreet-singh-portfolio/"><meta property="og:description" content="Selected edits, motion graphics and design by Jaspreet Singh, New Delhi."><meta property="og:image" content="https://senghartistic.github.io/jaspreet-singh-portfolio/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="js.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="js.svg"><link rel="stylesheet" href="style.css?v=flights30">
 </head>
 <body>
 <nav class="glass">
-<a class="logo" href="#home" aria-label="Jaspreet Singh home">JS</a>
-<div id="links"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#profile">Profile</a><a href="#contact">Contact</a></div>
-<a class="btn slate" href="mailto:senghartistic@gmail.com">Direct Contact <i data-icon="arrow"></i></a>
+<a class="logo" href="#home" aria-label="Jaspreet Singh home">JS<span>.</span></a>
+<div id="links"><a href="#work">Work</a><a href="#profile">Profile</a><a href="#archive">Archive</a><a href="#contact">Contact</a></div>
+<a class="btn slate" href="#contact">Let’s Talk <i data-icon="arrow"></i></a>
 <button id="menu" aria-label="Toggle menu" aria-expanded="false"><i data-icon="menu"></i></button>
 </nav>
 <main>
 <section id="home">
-<div class="scene"></div>
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="spread">
 <div class="intro">
-<h1><span>Jaspreet</span> <em>Singh</em></h1>
+<div class="locator"><i data-icon="pin"></i>New Delhi <span></span> 4 Years Experience</div>
+<h1><span>Jaspreet</span><span>Singh<b>.</b></span></h1>
 <p class="role">Graphic Designer <b>•</b> Video Editor <b>•</b> Motion Graphics</p>
-<p class="meta">4 Years <b>•</b> New Delhi</p>
-<div class="actions"><a class="btn slate" href="#work">View Work <i data-icon="down"></i></a><a class="btn outline" href="#contact">Contact <i data-icon="arrow"></i></a></div>
+<div class="actions"><a class="btn slate" href="#work">View Work <i data-icon="down"></i></a><button class="btn outline" id="watch"><i data-icon="play"></i> Watch Reel</button></div>
 </div>
-<div class="stage glass">
-<video id="hero" autoplay muted loop playsinline preload="auto" poster="media/48.jpg" aria-label="Kalp Estate Reel"><source src="media/48.mp4" type="video/mp4"><source src="media/48.webm" type="video/webm"></video>
-<button id="open" aria-label="Watch Kalp Estate Reel with sound"></button>
-<div class="controls glass"><button class="sound"></button><button class="expand" aria-label="Fullscreen cinema"><i data-icon="expand"></i></button></div>
+<div class="deck" aria-label="Featured reels">
+<div class="stack"></div>
+</div>
+</div>
+<div class="timeline glass" aria-label="Featured reel timeline">
+<div class="toolbar">
+<div class="project"><i data-icon="film"></i>Featured Reels</div>
+<div class="transport">
+<button id="back" aria-label="Previous reel"><i data-icon="prev"></i></button>
+<button id="toggle" aria-label="Pause"><i data-icon="pause"></i></button>
+<button id="forward" aria-label="Next reel"><i data-icon="next"></i></button>
+</div>
+<div class="tools"><span class="meters" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span><button class="sound" aria-label="Sound on"></button><button class="expand" aria-label="Fullscreen"><i data-icon="expand"></i></button></div>
+</div>
+<div class="tracks">
+<div class="headers"><output id="time">00:00:00:00</output><div>V1<i data-icon="video"></i></div><div>A1<i data-icon="wave"></i></div></div>
+<div class="sequence">
+<div class="ruler" role="slider" tabindex="0" aria-label="Scrub featured reels" aria-valuemin="0" aria-valuenow="0"></div>
+<div class="clips"></div>
+<div class="needle"></div>
+</div></div>
 </div>
 </section>
 <section id="work"><h2>Selected <em>Edits</em></h2><div class="gallery"></div></section>
 <section id="profile">
-<div class="scene"></div>
-<div class="portrait glass"><img src="portrait.jpeg" alt="Jaspreet Singh" width="1086" height="1448" loading="lazy"></div>
-<div class="info"><h2>Profile</h2>
+<div class="wash"></div>
+<div class="portrait glass"><img src="portrait.jpeg?v=2" alt="Jaspreet Singh" width="3060" height="5440" loading="lazy"></div>
+<div class="info"><h2>Profile<em>.</em></h2>
 <dl><dt>Experience</dt><dd>4 Years</dd><dt>Current Studio</dt><dd>Address Creators</dd>
 <dt>Freelance Collaborations</dt><dd>Expert Estate<br>Highend Keys Realty<br>SSDB</dd>
-<dt>Location</dt><dd>Safdarjung Enclave, New Delhi</dd><dt>DOB</dt><dd>20-01-97</dd><dt>Languages</dt><dd>Punjabi, Hindi, English</dd></dl></div>
+<dt>Location</dt><dd>Safdarjung Enclave, New Delhi</dd><dt>DOB</dt><dd>20-01-97</dd><dt>Languages</dt><dd>Punjabi, Hindi, English</dd></dl>
+<a class="btn slate wa" href="https://wa.me/918285974023" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.4-5.1A9.5 9.5 0 1 1 8 19.8L3 21Z"/><path stroke="none" fill="currentColor" d="M9.1 6.6c-.5-.2-1.2-.1-1.5.4-1.4 1.5-.9 3.5 1 6 1.9 2.3 5.6 4.6 7.6 3.4.7-.4 1.1-1.6.9-2-.2-.4-2.2-1.4-2.6-1.3-.4 0-.9 1.2-1.3 1.2-.9-.1-3.8-2.3-3.8-3.6 0-.3 1-.9.9-1.4-.1-.5-1-2.6-1.2-2.7Z"/></svg>WhatsApp<i data-icon="arrow"></i></a></div>
 </section>
-<section id="craft"><h2>Capabilities</h2>
+<section id="craft"><h2>Capabilities<em>.</em></h2>
 <ul class="glass"><li>Informational Video Editing</li><li>Motion Graphics</li><li>Graphic Design</li><li>Ad Creatives</li><li>Social Media Creatives</li><li>AI Tools Editing &amp; AI Expertise</li></ul></section>
 <section id="archive"><h2>All Editing <em>Work</em></h2>
 <div id="filters"></div><div class="gallery"></div>
 <a class="drive" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/15pb-51Lt428gW6-DP7PlR2QhNiC6FsMz?usp=sharing">Open full archive <i data-icon="arrow"></i></a></section>
 <section id="ai"><h2>AI Visuals <em>&amp; Reels</em></h2><div class="gallery"></div></section>
-<section id="contact"><div class="scene"></div><div class="panel glass">
-<h2>Contact</h2><a class="email" href="mailto:senghartistic@gmail.com">senghartistic@gmail.com <i data-icon="arrow"></i></a>
+<section id="contact"><div class="wash"></div><div class="panel glass">
+<h2>Let’s <em>talk.</em></h2><a class="email" href="mailto:senghartistic@gmail.com">senghartistic@gmail.com <i data-icon="arrow"></i></a>
 <div class="actions"><a href="tel:+918285974023">8285974023</a><a href="https://wa.me/918285974023">WhatsApp <i data-icon="arrow"></i></a></div>
 <footer><a href="https://drive.google.com/drive/folders/1OF_Bb62g2zT7nNyb6cCCq50im7NhqSJk?usp=sharing" target="_blank" rel="noopener">Selected Edits <i data-icon="arrow"></i></a><a href="https://drive.google.com/drive/folders/15pb-51Lt428gW6-DP7PlR2QhNiC6FsMz?usp=sharing" target="_blank" rel="noopener">All Editing Work <i data-icon="arrow"></i></a><a href="#home" aria-label="Back to top">↑</a></footer>
 </div></section>
 </main>
 <dialog><div id="cinema"><button id="close" class="glass" aria-label="Close cinema">×</button><video playsinline loop></video><div class="controls glass"><button class="pause" aria-label="Play or pause"></button><input aria-label="Playback position" type="range" min="0" max="1000" value="0"><button class="sound"></button><button class="expand" aria-label="Fullscreen"><i data-icon="expand"></i></button></div></div></dialog>
 <div id="cursor" class="glass">VIEW</div>
-<script src="catalog.js"></script><script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="lenis.min.js"></script><script src="app.js"></script><script src="three.min.js"></script><script src="scene.js"></script></body></html>
-
+<script src="catalog.js"></script><script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="lenis.min.js"></script><script src="sequence.js"></script><script src="app.js?v=flights30"></script></body></html>
